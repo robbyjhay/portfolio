@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okikioluwa Jefferson - Full-stack Developer & UX Designer</title>
+    <link rel="icon" type="ico" href="assets/profile.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-chat: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border-primary: #e2e8f0;
+            --border-secondary: #cbd5e1;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #1d4ed8;
+            --accent-light: #dbeafe;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --message-user: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --message-bot: #f8fafc;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --blur-sm: blur(4px);
+            --blur-md: blur(8px);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-chat: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border-primary: #334155;
+            --border-secondary: #475569;
+            --message-bot: #334155;
+            --accent-light: rgba(59, 130, 246, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+            position: relative;
+            background: var(--bg-primary);
+        }
+
+        .sidebar {
+            width: 300px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-primary);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-primary);
+            background: var(--bg-chat);
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 24px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+        }
+
+        .profile-info h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.025em;
+        }
+
+        .profile-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--success);
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .command-menu {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .command-section {
+            margin-bottom: 2rem;
+        }
+
+        .command-section h3 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .command-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .command-item:hover {
+            background: var(--accent-light);
+            color: var(--accent-primary);
+            transform: translateX(2px);
+        }
+
+        .command-item.active {
+            background: var(--accent-light);
+            color: var(--accent-primary);
+        }
+
+        .command-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: var(--bg-primary);
+        }
+
+        .header {
+            padding: 1.5rem 2rem;
+            background: var(--bg-chat);
+            border-bottom: 1px solid var(--border-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: var(--blur-sm);
+            position: relative;
+            z-index: 5;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .header-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .control-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-btn:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--border-secondary);
+            transform: translateY(-1px);
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: var(--border-secondary);
+            border-radius: 3px;
+        }
+
+        .message {
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: messageSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .message-user {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .message-user .content {
+            background: var(--message-user);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 20px 20px 8px 20px;
+            max-width: 70%;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .message-bot {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+        }
+
+        .message-bot .content {
+            background: var(--message-bot);
+            padding: 1.25rem 1.5rem;
+            border-radius: 8px 20px 20px 20px;
+            max-width: 80%;
+            line-height: 1.6;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-primary);
+            font-weight: 400;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 6px;
+            padding: 1rem 1.5rem;
+            background: var(--message-bot);
+            border-radius: 8px 20px 20px 20px;
+            border: 1px solid var(--border-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.16s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.32s;
+        }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .input-area {
+            padding: 1.5rem 2rem 2rem;
+            background: var(--bg-chat);
+            border-top: 1px solid var(--border-primary);
+            position: relative;
+        }
+
+        .input-container {
+            position: relative;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+            max-width: 100%;
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border-primary);
+            border-radius: 16px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            resize: none;
+            min-height: 52px;
+            max-height: 120px;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            font-weight: 400;
+            line-height: 1.5;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .input-field::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .send-btn {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            font-weight: 600;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            background: var(--accent-secondary);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .send-btn:active {
+            transform: translateY(0);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .quick-reply-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            color: var(--text-secondary);
+            padding: 0.625rem 1.25rem;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-family: inherit;
+        }
+
+        .quick-reply-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Content Formatting */
+        .content h1, .content h2, .content h3 {
+            color: var(--accent-primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+        }
+
+        .content h1 {
+            font-size: 1.875rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content h2 {
+            font-size: 1.5rem;
+        }
+
+        .content h3 {
+            font-size: 1.25rem;
+        }
+
+        .content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .content strong {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .content em {
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+            border: 1px solid var(--border-primary);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-primary);
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .project-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .project-link {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-link:hover {
+            color: var(--accent-secondary);
+            transform: translateX(2px);
+        }
+
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+
+        .skill-category h4 {
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            padding: 0.625rem 1rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .education-item {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+            border: 1px solid var(--border-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .education-degree {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-school {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .education-year {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .education-details {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            background: var(--bg-secondary);
+            padding: 1.25rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            background: var(--accent-light);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 20;
+                transform: translateY(-100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            
+            .sidebar.open {
+                transform: translateY(0);
+            }
+            
+            .main-content {
+                width: 100%;
+            }
+            
+            .header {
+                padding: 1rem;
+            }
+            
+            .chat-container {
+                padding: 1rem;
+            }
+            
+            .input-area {
+                padding: 1rem;
+            }
+            
+            .message-user .content,
+            .message-bot .content {
+                max-width: 90%;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="profile-section">
+                    <div class="profile-avatar">
+                        
+                        <img src="assets/profile.png" alt="Alex Chen" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span style="display: none;">AC</span>
+                    </div>
+                    <div class="profile-info">
+                        <h1>Okikioluwa Jefferson </h1>
+                        <p>Full-stack Developer & UX Designer</p>
+                        <div class="status-indicator">
+                            <span class="status-dot"></span>
+                            Available for opportunities
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-menu">
+                <div class="command-section">
+                    <h3>Navigation</h3>
+                    <div class="command-item" onclick="executeCommand('help')">
+                        <span class="command-icon">❓</span>
+                        <span>Help & Commands</span>
+                    </div>
+                    <div class="command-item" onclick="executeCommand('about')">
+                        <span class="command-icon">👨‍💻</span>
+                        <span>About Me</span>
+                    </div>
+                </div>
+                
+                <div class="command-section">
+                    <h3>Portfolio</h3>
+                    <div class="command-item" onclick="executeCommand('projects')">
+                        <span class="command-icon">🚀</span>
+                        <span>Featured Projects</span>
+                    </div>
+                    <div class="command-item" onclick="executeCommand('skills')">
+                        <span class="command-icon">⚡</span>
+                        <span>Skills & Expertise</span>
+                    </div>
+                    <div class="command-item" onclick="executeCommand('tech')">
+                        <span class="command-icon">💻</span>
+                        <span>Technology Stack</span>
+                    </div>
+                </div>
+                
+                <div class="command-section">
+                    <h3>Background</h3>
+                    <div class="command-item" onclick="executeCommand('education')">
+                        <span class="command-icon">🎓</span>
+                        <span>Education</span>
+                    </div>
+                    <div class="command-item" onclick="executeCommand('resume')">
+                        <span class="command-icon">📄</span>
+                        <span>Resume/CV</span>
+                    </div>
+                </div>
+                
+                <div class="command-section">
+                    <h3>Connect</h3>
+                    <div class="command-item" onclick="executeCommand('contact')">
+                        <span class="command-icon">📧</span>
+                        <span>Contact Information</span>
+                    </div>
+                </div>
+                
+                <div class="command-section">
+                    <h3>Actions</h3>
+                    <div class="command-item" onclick="executeCommand('clear')">
+                        <span class="command-icon">🗑️</span>
+                        <span>Clear Chat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="header">
+                <div class="header-info">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                    <div>
+                        <div class="header-title">Interactive Portfolio</div>
+                        <div class="header-subtitle">Chat-based experience</div>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <button class="control-btn theme-toggle" onclick="toggleTheme()">
+                        <span>🌙</span>
+                    </button>
+                </div> 
+            </div>
+            
+            <div class="chat-container" id="chatContainer">
+                <!-- Messages will be added here -->
+            </div>
+            
+            <div class="input-area">
+                <div class="input-container">
+                    <textarea 
+                        class="input-field" 
+                        id="messageInput" 
+                        placeholder="Type a command or message..." 
+                        rows="1"
+                        onkeypress="handleKeyPress(event)"
+                    ></textarea>
+                    <button class="send-btn" onclick="sendMessage()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="quick-replies" id="quickReplies">
+                    <!-- Quick reply buttons will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Developer profile data - Easy to update
+        const DEVELOPER_DATA = {
+            name: "Okikioluwa Jefferson",
+            role: "Software Developer & UX/UI Designer",
+            profileImage: "assets/profile.png", // Replace with your actual photo URL
+            greeting: {
+                title: "Welcome to my interactive portfolio! 👋",
+                bio: "I’m Okikioluwa Robert Jefferson (Robby Jhay), a passionate Software Developer and AI Specialist with 4+ years of experience building impactful digital solutions. I specialize in Artificial Intelligence, Machine Learning, Data Science, and Full-Stack Development, creating applications that are not only intelligent and scalable but also deliver seamless, user-centered experiences.",
+                cta: "**Explore my work** by typing any command or clicking the navigation menu. Start with **help** to see all available options."
+            },
+            about: `I’m a Software Developer and AI/ML Specialist who thrives at the intersection of intelligent systems and innovative design. My journey began with a deep curiosity about how data, code, and user experience shape the way people interact with technology, which led me to pursue both technical excellence and problem-driven creativity.
+
+**My Philosophy:**  
+I believe that great software isn't just about clean code—it’s about understanding users, solving real problems, and creating experiences that are both intelligent and intuitive. Every project I work on starts with empathy for the end user and a drive to merge data, design, and technology seamlessly.
+
+**Professional Focus:**  
+- Building scalable, intelligent applications with modern frameworks and AI/ML techniques
+- Designing user-centered solutions that prioritize accessibility, usability, and performance
+- Leading projects and collaborating across teams from ideation to deployment
+- Mentoring peers and fostering collaborative, growth-driven engineering cultures
+
+**What Drives Me:**  
+I’m passionate about staying at the forefront of AI, machine learning, and web technologies while maintaining a strong focus on human-centered design. Whether it’s training models, optimizing performance, or shaping user experiences, I approach every challenge with curiosity and precision.
+When I’m not coding, you’ll find me experimenting with AI projects, writing technical insights, contributing to open-source, or exploring the latest design and tech trends. I believe in continuous learning and sharing knowledge to inspire others in the developer community.`,
+            
+            skills: {
+                technical: [
+                    "JavaScript (ES6+)", "TypeScript", "React", "Vue.js", "Next.js", 
+                    "Node.js", "HTML5", "CSS3", "Sass/SCSS", "Tailwind CSS", 
+                    "GraphQL", "REST APIs", "Git", "Jest", "Cypress"
+                ],
+                design: [
+                    "UI/UX Design", "Design Systems", "Figma", "Adobe Creative Suite", 
+                    "Prototyping", "Wireframing", "User Research", "Usability Testing",
+                    "Information Architecture", "Interaction Design", "CorelDraw"
+                ],
+                tools: [
+                    "VS Code", "Git", "Webpack", "Vite", "Docker", "AWS", 
+                    "Netlify", "Vercel", "Jira", "Notion", "Slack", "Chrome DevTools"
+                ],
+                soft: [
+                    "Team Leadership", "Cross-functional Collaboration", "Mentoring",
+                    "Problem Solving", "Communication", "Project Management",
+                    "Agile Methodologies", "Code Reviews"
+                ]
+            },
+            
+            tech: {
+                languages: ["JavaScript", "TypeScript", "HTML5", "CSS3", "Python", "SQL", "C", "C++" ],
+                frontend: ["React", "Vue.js", "Next.js", "Nuxt.js", "Svelte", "Angular"],
+                backend: ["Node.js", "Express.js", "GraphQL", "REST APIs", "PostgreSQL", "MongoDB"],
+                styling: ["Tailwind CSS", "Sass/SCSS", "Styled Components", "Material-UI", "Chakra UI", "Bootstrap"],
+                tools: ["Git", "Webpack", "Vite", "Docker", "AWS", "Figma", "Jest", "Cypress"],
+                design: ["Figma", "Adobe XD", "Sketch", "InVision", "Principle", "Framer"]
+            },
+            
+            projects: [
+    {
+        title: "ChatWave - Real-Time Chat Application",
+        description: "A full-featured chat app that allows users to create accounts, search for others, chat in real-time, and share multimedia, documents, and voice notes.",
+        tech: "HTML, CSS, JavaScript, Node.js, Socket.io",
+        highlights: ["Ongoing development...", "Real-time messaging", "Media and file sharing", "Secure user authentication"],
+        live: "#",
+        github: "#"
+    },
+    {
+        title: "Quest of Legends - Fantasy Game Landing Page",
+        description: "An immersive landing page for a fantasy adventure game featuring a dynamic background, interactive elements, character showcase, and pre-order options.",
+        tech: "React, TailwindCSS, Framer Motion",
+        highlights: ["Hackathon 2nd place winner", "Responsive design", "SEO optimized"],
+        live: "https://robbyjhay.github.io/Quest-of-legends/",
+        github: "https://github.com/robbyjhay/quest-of-legends"
+    },
+    {
+        title: "Coca-Cola Redesign - Hackathon Project",
+        description: "A modern redesign of Coca-Cola’s digital experience focusing on branding, interactivity, and user engagement.",
+        tech: "React, JavaScript, CSS3, GSAP",
+        highlights: ["Hackathon 3rd place winner", "High user engagement features", "Modern animations"],
+        live: "https://robbyjhay.github.io/Coca-Cola-Website/",
+        github: "https://github.com/robbyjhay/Coca-Cola-Website"
+    },
+    {
+        title: "Anchor School Website",
+        description: "A full website developed for Anchor University Nursery and Primary School with a clean design, responsive pages, and easy content management.",
+        tech: "HTML5, CSS3, JavaScript",
+        highlights: ["Deployed for live use", "Responsive design", "User-friendly layout"],
+        live: "https://aunaps.vercel.app/",
+        github: "https://github.com/robbyjhay/aunaps"
+    },
+    {
+        title: "AI Chatbot for Web Dev Help",
+        description: "A chatbot designed to assist developers with coding questions, debugging tips, and learning resources in real-time.",
+        tech: "React, Node.js, Python, OpenAI API",
+        highlights: ["Real-time coding help", "AI-driven responses", "Multi-topic support"],
+        live: "#",
+        github: "#"
+    },
+    {
+        title: "Interactive Portfolio (This Site!)",
+        description: "A modern developer portfolio showcasing projects, skills, and interactive experiences built with a clean and minimal aesthetic.",
+        tech: "React, TailwindCSS, JavaScript",
+        highlights: ["100% responsive", "Interactive design", "Optimized for performance"],
+        live: "#",
+        github: "#"
+    }
+],
+
+            
+education: [
+    {
+        degree: "Bachelor of Science in Computer Science",
+        school: "Anchor University, Lagos (AUL)",
+        year: "2022 - Present",
+        details: "Currently pursuing a Computer Science degree with a strong focus on Software Development, Artificial Intelligence, and Machine Learning. Relevant coursework includes Data Structures & Algorithms, Database Systems, Web Development, and Computer Electronics.",
+    },
+    {
+        degree: "Hackathon Achievements",
+        school: "Coca-Cola Hackathon & Quest of Legends Hackathon",
+        year: "2024",
+        details: "Achieved 3rd place in the Coca-Cola Redesign Hackathon and 2nd place in the Quest of Legends Hackathon, showcasing strengths in UI/UX, frontend engineering, and collaborative problem-solving.",
+        credential: "Top Placement Awards"
+    },
+    {
+        degree: "Professional Graphic Design",
+        school: "Xpert Designs",
+        year: "2022 - 2023",
+        details: "Completed intensive training in graphic design, mastering tools and techniques for branding, digital art, and creative visual communication.",
+        credential: "Certificate"
+    },
+    {
+        degree: "Photography & Editing",
+        school: "Mercy Tabernacle",
+        year: "2021 - 2024",
+        details: "Trained in professional photography and post-production, with hands-on experience in capturing and editing high-quality images.",
+        credential: "Certificate"
+    },
+    {
+        degree: "Google AI & Machine Learning Foundations",
+        school: "Google/Online Programs",
+        year: "In Progress",
+        details: "Building a solid foundation in AI/ML concepts including supervised learning, unsupervised learning, data preprocessing, and model deployment.",
+        credential: "Expected Certificate"
+    },
+    {
+        degree: "AI/ML with Data Science",
+        school: "Udemy",
+        year: "In Progress",
+        details: "Currently building a solid foundation in Artificial Intelligence, Machine Learning, and Data Science, including model development, data preprocessing, and deployment techniques.",
+        credential: "Expected Certificate",
+    },
+
+],
+
+            
+            experience: [
+            {
+                title: "Frontend Developer (Internship)",
+                company: "Sellinton",
+                period: "2025 - Present",
+                description: "Spearheaded frontend development of FlexiHelp, a SaaS platform designed to streamline support and task management for businesses. Focused on building responsive, user-friendly interfaces and ensuring seamless integration with backend services.",
+                achievements: [
+                    "Developed and deployed core frontend features using React and modern JavaScript",
+                    "Optimized application performance and responsiveness across devices",
+                    "Collaborated closely with backend and design teams to deliver a cohesive user experience",
+                    "Contributed to scalability planning for future product growth"
+                ]
+            },
+            ],
+            
+            contact: {
+                email: "jeffersonokikioluwa@gmail.com",
+                linkedin: "https://linkedin.com/in/okikioluwa-jefferson",
+                github: "https://github.com/robbyjhay",
+                portfolio: "https://#",
+                twitter: "https://twitter.com/robby_jhay",
+                calendar: "https://calendly.com/robby_jhay",
+                instagram: "https://instagram.com/robby_jhay"
+            },
+            
+            resume: "https://drive.google.com/file/d/1sS_ezuYaw6mzGNSL9z00VxRkCEc6qAxE/view"
+            
+        };
+
+        let chatHistory = [];
+        let isTyping = false;
+        let currentCommand = null;
+        
+        const COMMANDS = ['help', 'about', 'skills', 'tech', 'projects', 'education', 'experience', 'resume', 'contact', 'clear'];
+        
+        function initializeChat() {
+            displayBotMessage(formatGreeting(), true);
+            showQuickReplies(['help', 'about', 'projects', 'clear']);
+            updateActiveCommand('help');
+        }
+        
+        function formatGreeting() {
+            const { greeting } = DEVELOPER_DATA;
+            return `# ${greeting.title}
+
+${greeting.bio}
+
+${greeting.cta}`;
+        }
+        
+        function addMessage(content, isUser = false) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'message-user' : 'message-bot'}`;
+            
+            if (isUser) {
+                messageDiv.innerHTML = `<div class="content">${escapeHtml(content)}</div>`;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">
+                        <img src="${DEVELOPER_DATA.profileImage}" alt="${DEVELOPER_DATA.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span style="display: none;">${DEVELOPER_DATA.name.charAt(0)}</span>
+                    </div>
+                    <div class="content">${content}</div>
+                `;
+            }
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            return messageDiv;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function showTypingIndicator() {
+            const chatContainer = document.getElementById('chatContainer');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar">
+                    <img src="${DEVELOPER_DATA.profileImage}" alt="${DEVELOPER_DATA.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display: none;">${DEVELOPER_DATA.name.charAt(0)}</span>
+                </div>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            chatContainer.appendChild(typingDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            isTyping = true;
+        }
+        
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+            isTyping = false;
+        }
+        
+        function displayBotMessage(content, immediate = false) {
+            if (immediate) {
+                addMessage(formatMessage(content));
+                return;
+            }
+            
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                addMessage(formatMessage(content));
+            }, 1200 + Math.random() * 800);
+        }
+        
+        function formatMessage(content) {
+            return content
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+                .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+                .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+                .replace(/\n/g, '<br>');
+        }
+        
+        function executeCommand(command) {
+            document.getElementById('messageInput').value = command;
+            sendMessage();
+            closeSidebar();
+        }
+        
+        function processCommand(command) {
+            const cmd = command.toLowerCase().trim();
+            updateActiveCommand(cmd);
+            
+            switch(cmd) {
+                case 'help':
+                    return getHelpResponse();
+                case 'about':
+                    return getAboutResponse();
+                case 'skills':
+                    return getSkillsResponse();
+                case 'tech':
+                    return getTechResponse();
+                case 'projects':
+                    return getProjectsResponse();
+                case 'education':
+                    return getEducationResponse();
+                case 'experience':
+                    return getExperienceResponse();
+                case 'resume':
+                    return getResumeResponse();
+                case 'contact':
+                    return getContactResponse();
+                case 'clear':
+                    clearChat();
+                    return null;
+                default:
+                    return getDefaultResponse(command);
+            }
+        }
+        
+        function updateActiveCommand(command) {
+            // Remove active class from all command items
+            document.querySelectorAll('.command-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to current command
+            const commandItems = document.querySelectorAll('.command-item');
+            commandItems.forEach(item => {
+                const itemText = item.textContent.toLowerCase();
+                if (itemText.includes(command)) {
+                    item.classList.add('active');
+                }
+            });
+            
+            currentCommand = command;
+        }
+        
+        function getHelpResponse() {
+            return `# Available Commands
+
+Welcome to my interactive portfolio! Here's how you can explore my background and work:
+
+## 🧭 **Navigation**
+**help** → View this command guide  
+**about** → Learn about my journey and philosophy  
+
+## 💼 **Portfolio** 
+**projects** → Explore my featured work and achievements  
+**skills** → Discover my technical and design capabilities  
+**tech** → See my complete technology stack  
+
+## 🎓 **Background**
+**education** → View my academic credentials  
+**experience** → Review my professional history  
+**resume** → Access my complete CV/résumé  
+
+## 📞 **Connect**
+**contact** → Find all the ways to reach me  
+
+## 🛠️ **Actions**
+**clear** → Start fresh with a clean chat  
+
+Simply type any command or click the navigation menu to get started. I'm excited to share my work with you!`;
+        }
+        
+        function getAboutResponse() {
+            return `# About Okikioluwa Jefferson
+
+${DEVELOPER_DATA.about}
+
+**Ready to dive deeper?** Try **projects** to see my work in action, or **skills** to explore my technical expertise.`;
+        }
+        
+        function getSkillsResponse() {
+            const { skills } = DEVELOPER_DATA;
+            let response = `# Skills & Expertise
+
+I bring a comprehensive skill set that spans the entire product development lifecycle:
+
+<div class="skill-category">
+<h4>💻 Technical Skills</h4>
+<div class="skills-grid">
+${skills.technical.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+</div>
+</div>
+
+<div class="skill-category">
+<h4>🎨 Design & UX</h4>
+<div class="skills-grid">
+${skills.design.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+</div>
+</div>
+
+<div class="skill-category">
+<h4>🛠️ Tools & Platforms</h4>
+<div class="skills-grid">
+${skills.tools.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+</div>
+</div>
+
+<div class="skill-category">
+<h4>🤝 Leadership & Collaboration</h4>
+<div class="skills-grid">
+${skills.soft.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+</div>
+</div>
+
+**Want to see these skills in action?** Check out my **projects** or explore my **tech** stack for more details.`;
+            
+            return response;
+        }
+        
+        function getTechResponse() {
+            const { tech } = DEVELOPER_DATA;
+            return `# Technology Stack
+
+My technical expertise spans modern web development technologies:
+
+## **Languages & Core Technologies**
+${tech.languages.join(' • ')}
+
+## **Frontend Frameworks & Libraries**
+${tech.frontend.join(' • ')}
+
+## **Backend & Database**
+${tech.backend.join(' • ')}
+
+## **Styling & CSS Frameworks**
+${tech.styling.join(' • ')}
+
+## **Development Tools & DevOps**
+${tech.tools.join(' • ')}
+
+## **Design & Prototyping**
+${tech.design.join(' • ')}
+
+I stay current with emerging technologies and continuously expand my toolkit based on project needs and industry trends. **Curious about how I apply these technologies?** Check out my **projects** to see them in action.`;
+        }
+        
+        function getProjectsResponse() {
+            const { projects } = DEVELOPER_DATA;
+            let response = `# Featured Projects
+
+Here are some of my most impactful projects that showcase my technical skills and design thinking:
+
+`;
+            
+            projects.forEach((project, index) => {
+                response += `<div class="project-card">
+<div class="project-title">${project.title}</div>
+<div class="project-description">${project.description}</div>
+<div class="project-tech"><strong>Technology Stack:</strong> ${project.tech}</div>
+${project.highlights ? `<div class="project-highlights"><strong>Key Achievements:</strong><br>${project.highlights.map(h => `• ${h}`).join('<br>')}</div>` : ''}
+<div class="project-links">
+<a href="${project.live}" target="_blank" class="project-link">🌐 Live Demo</a>
+<a href="${project.github}" target="_blank" class="project-link">📁 Source Code</a>
+</div>
+</div>`;
+            });
+            
+            response += `
+
+Each project represents my commitment to creating solutions that are both technically excellent and user-focused. **Want to learn more about the technologies behind these projects?** Try **tech** or **skills**.`;
+            
+            return response;
+        }
+        
+        function getEducationResponse() {
+            const { education } = DEVELOPER_DATA;
+            let response = `# Education & Certifications
+
+My educational background combines formal computer science training with specialized certifications:
+
+`;
+            
+            education.forEach(edu => {
+                response += `<div class="education-item">
+<div class="education-degree">${edu.degree}</div>
+<div class="education-school">${edu.school}</div>
+<div class="education-year">${edu.year}</div>
+<div class="education-details">${edu.details}</div>
+${edu.gpa ? `<div style="margin-top: 0.5rem; color: var(--accent-primary); font-weight: 600;">GPA: ${edu.gpa}</div>` : ''}
+${edu.credential ? `<div style="margin-top: 0.5rem; color: var(--accent-primary); font-weight: 600;">${edu.credential}</div>` : ''}
+</div>`;
+            });
+            
+            response += `
+
+I believe in continuous learning and regularly pursue additional certifications to stay current with industry best practices. **Interested in my professional journey?** Check out my **experience** or **resume**.`;
+            
+            return response;
+        }
+        
+        function getExperienceResponse() {
+            const { experience } = DEVELOPER_DATA;
+            let response = `# Professional Experience
+
+My career has been focused on creating exceptional user experiences through technical excellence:
+
+`;
+            
+            experience.forEach(exp => {
+                response += `<div class="project-card">
+<div class="project-title">${exp.title}</div>
+<div style="color: var(--text-secondary); font-weight: 600; margin-bottom: 0.5rem;">${exp.company} | ${exp.period}</div>
+<div class="project-description">${exp.description}</div>
+<div style="margin-top: 1rem;"><strong>Key Achievements:</strong><br>
+${exp.achievements.map(achievement => `• ${achievement}`).join('<br>')}</div>
+</div>`;
+            });
+            
+            response += `
+
+My experience spans the full product development lifecycle, from initial concept to production deployment. **Want to see the results of this experience?** Explore my **projects** or **skills**.`;
+            
+            return response;
+        }
+        
+        function getResumeResponse() {
+            return `# Resume & CV
+
+## 📄 **Download Complete Resume**
+
+**[→ Download PDF Resume] ${DEVELOPER_DATA.resume}**
+
+
+My comprehensive resume includes:
+- Detailed work history and achievements
+- Complete technical skill inventory  
+- Project descriptions and outcomes
+- Education and certifications
+- Professional references
+
+## 📋 **Quick Summary**
+
+**${DEVELOPER_DATA.role}** with 4+ years of experience building scalable web applications and exceptional user experiences. Proven track record of leading technical projects, mentoring teams, and delivering high-impact solutions.
+
+**Core Strengths:**
+- Frontend architecture and modern JavaScript frameworks
+- UX/UI design and user-centered development
+- Team leadership and cross-functional collaboration
+- Performance optimization and scalable system design
+
+**Ready to connect?** Use the **contact** command to find the best way to reach me, or schedule a call directly through my calendar link.`;
+        }
+        
+        function getContactResponse() {
+            const { contact } = DEVELOPER_DATA;
+            return `# Let's Connect!
+
+I'm always excited to discuss new opportunities, collaborate on interesting projects, or simply chat about technology and design.
+
+<div class="contact-grid">
+<a href="mailto:${contact.email}" class="contact-item">
+<div class="contact-icon">📧</div>
+<div class="contact-info">
+<h4>Email</h4>
+<p>${contact.email}</p>
+</div>
+</a>
+
+<a href="${contact.linkedin}" target="_blank" class="contact-item">
+<div class="contact-icon">💼</div>
+<div class="contact-info">
+<h4>LinkedIn</h4>
+<p>Professional networking</p>
+</div>
+</a>
+
+<a href="${contact.github}" target="_blank" class="contact-item">
+<div class="contact-icon">🐱</div>
+<div class="contact-info">
+<h4>GitHub</h4>
+<p>Code repositories & contributions</p>
+</div>
+</a>
+
+<a href="${contact.portfolio}" target="_blank" class="contact-item">
+<div class="contact-icon">🌐</div>
+<div class="contact-info">
+<h4>Portfolio Website</h4>
+<p>Complete work showcase</p>
+</div>
+</a>
+
+<a href="${contact.twitter}" target="_blank" class="contact-item">
+<div class="contact-icon">🐦</div>
+<div class="contact-info">
+<h4>Twitter</h4>
+<p>Tech insights & updates</p>
+</div>
+</a>
+
+<a href="${contact.instagram}" target="_blank" class="contact-item">
+<div class="contact-icon">📸</div>
+<div class="contact-info">
+<h4>Instagram</h4>
+<p>Lifestyle</p>
+</div>
+</a>
+
+<a href="${contact.calendar}" target="_blank" class="contact-item">
+<div class="contact-icon">📅</div>
+<div class="contact-info">
+<h4>Schedule a Call</h4>
+<p>Book time directly</p>
+</div>
+</a>
+</div>
+
+## 💬 **Let's Start a Conversation**
+
+Whether you're looking to:
+- **Hire** for a frontend development role
+- **Collaborate** on an interesting project  
+- **Discuss** technology trends and best practices
+- **Network** within the tech community
+
+I'd love to hear from you! I typically respond to emails within 24 hours and I'm always open to exploring new opportunities.
+
+**Thank you for exploring my portfolio!** Feel free to **download my resume** or circle back to **projects** if you'd like to see more of my work.`;
+        }
+        
+        function getDefaultResponse(input) {
+            const suggestions = ['help', 'projects', 'about', 'clear'];
+            const randomSuggestions = suggestions.sort(() => 0.5 - Math.random()).slice(0, 2);
+            
+            const responses = [
+                `I didn't quite understand "${input}". Try typing **help** to see all available commands, or explore ${randomSuggestions.map(s => `**${s}**`).join(' or ')}.`,
+                `That's not a command I recognize. Type **help** to see what you can ask me about, or try ${randomSuggestions.map(s => `**${s}**`).join(' or ')}.`,
+                `Hmm, "${input}" isn't something I can help with. Use **help** to see available options, or check out ${randomSuggestions.map(s => `**${s}**`).join(' or ')}.`
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+        
+        function clearChat() {
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.innerHTML = '';
+            chatHistory = [];
+            updateActiveCommand(null);
+            initializeChat();
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message || isTyping) return;
+            
+            // Add user message
+            addMessage(message, true);
+            chatHistory.push({ type: 'user', content: message });
+            
+            // Process command
+            const response = processCommand(message);
+            if (response) {
+                displayBotMessage(response);
+                chatHistory.push({ type: 'bot', content: response });
+            }
+            
+            // Clear input and update quick replies
+            input.value = '';
+            updateQuickReplies(message.toLowerCase());
+            
+            // Auto-resize textarea
+            input.style.height = 'auto';
+        }
+        
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+        
+        function showQuickReplies(commands) {
+            const container = document.getElementById('quickReplies');
+            container.innerHTML = '';
+            
+            commands.forEach(cmd => {
+                const button = document.createElement('button');
+                button.className = 'quick-reply-btn';
+                button.textContent = cmd;
+                button.onclick = () => {
+                    document.getElementById('messageInput').value = cmd;
+                    sendMessage();
+                };
+                container.appendChild(button);
+            });
+        }
+        
+        function updateQuickReplies(lastCommand) {
+            switch(lastCommand) {
+                case 'help':
+                    showQuickReplies(['about', 'projects', 'skills']);
+                    break;
+                case 'about':
+                    showQuickReplies(['skills', 'projects', 'experience']);
+                    break;
+                case 'projects':
+                    showQuickReplies(['tech', 'skills', 'contact']);
+                    break;
+                case 'skills':
+                    showQuickReplies(['projects', 'tech', 'experience']);
+                    break;
+                case 'tech':
+                    showQuickReplies(['projects', 'skills', 'resume']);
+                    break;
+                case 'education':
+                    showQuickReplies(['experience', 'skills', 'resume']);
+                    break;
+                case 'experience':
+                    showQuickReplies(['projects', 'resume', 'contact']);
+                    break;
+                case 'contact':
+                    showQuickReplies(['resume', 'projects', 'about']);
+                    break;
+                default:
+                    showQuickReplies(['help', 'projects', 'contact']);
+            }
+        }
+        
+        function toggleTheme() {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle span');
+            
+            if (body.dataset.theme === 'dark') {
+                body.dataset.theme = 'light';
+                button.textContent = '🌙';
+            } else {
+                body.dataset.theme = 'dark';
+                button.textContent = '☀️';
+            }
+        }
+        
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+        
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.remove('open');
+        }
+        
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!sidebar.contains(event.target) && !menuBtn.contains(event.target)) {
+                closeSidebar();
+            }
+        });
+        
+        // Initialize chat on page load
+        document.addEventListener('DOMContentLoaded', initializeChat);
+    </script>
+</body>
+</html>
